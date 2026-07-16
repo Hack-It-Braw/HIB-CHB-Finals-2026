@@ -1,0 +1,19 @@
+# Local tool state
+.gzcli/
+.gzctf/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and temp files
+*.tmp
+core.*
+!**/dist/*.log

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/master/internal/template/templates/others/ctf-template/.gzctf/gzevent.schema.yaml
+title: "HIB-CHB-Finals-2026"
+start: "2026-08-15T02:00:00Z"
+end: "2026-08-15T10:00:00Z"
+hidden: false
+summary: "Final event for HIBCHB 2026."
+content: |
+  Final event for HIBCHB 2026.
+
+  This repository is structured for GZCTF repo binding on the dimasma0305 fork.
+  Every real challenge for this event should live under one of the category
+  directories in this event root and include its own challenge.yml.
+acceptWithoutReview: false
+inviteCode: ""
+teamMemberCountLimit: 0
+containerCountLimit: 3
+practiceMode: true
+writeupRequired: false
+bloodBonus: 0
