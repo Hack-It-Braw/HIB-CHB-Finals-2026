@@ -30,11 +30,6 @@ The repository is compatible with the `dimasma0305/GZCTF` repo-binding flow:
 - `AI`
 - `OSINT`
 - `Misc`
-- `Game Hacking`
-- `Hardware`
-- `Mobile`
-- `PPC`
-- `Pentest`
 
 ## Collaboration
 
