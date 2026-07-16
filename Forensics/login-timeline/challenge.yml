@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "login-timeline"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  The incident response team only saved a short authentication log before the
+  host was rebuilt.
+
+  Review the timeline and recover the flag left behind by the intruder.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{logs_tell_stories}"
+
+provide: "./dist"
+hints:
+  - "One command in the log decodes more than it first appears to."

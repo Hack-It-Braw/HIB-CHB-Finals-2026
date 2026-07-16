@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "byte-breaker"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  We found a tiny Linux password checker in an old toolbox.
+
+  The binary only accepts one exact input and does not print the flag unless
+  the check passes. Reverse the logic and recover the expected flag.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{b1t_by_b1t}"
+
+provide: "./dist"
+hints:
+  - "Static strings are not the whole story."

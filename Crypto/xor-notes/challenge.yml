@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "xor-notes"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  A teammate encrypted the note but reused the key in the laziest possible
+  way.
+
+  Recover the plaintext flag from the provided files.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{xor_is_not_a_lock}"
+
+provide: "./dist"
+hints:
+  - "Look at the relationship between the key and the ciphertext length."

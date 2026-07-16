@@ -1,0 +1,6 @@
+Query the live `/rpc` endpoint instead of trusting a bundled dump.
+
+Example:
+curl -s http://HOST:PORT/rpc \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"eth_getStorageAt","params":["0x5FbDB2315678afecb367f032d93F642f64180aa3","0x1","latest"],"id":1}'

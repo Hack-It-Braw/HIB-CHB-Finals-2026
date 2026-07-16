@@ -1,0 +1,1 @@
+The secret was encoded three times, each time with a common warmup-friendly format.

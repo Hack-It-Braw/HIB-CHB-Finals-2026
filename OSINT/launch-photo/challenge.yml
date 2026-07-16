@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "launch-photo"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  An organizer exported a few public-facing notes about a meetup photo but
+  forgot to include the answer.
+
+  Use the clues in the handout to identify the location name used in the
+  final flag.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{baiturrahman_grand_mosque}"
+
+provide: "./dist"
+hints:
+  - "The prayer times, the city nickname, and the park clue all point to the same place."

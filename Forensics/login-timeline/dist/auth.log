@@ -1,0 +1,6 @@
+Jul 11 09:13:04 warmup sshd[1102]: Accepted password for intern from 10.10.10.5 port 51514 ssh2
+Jul 11 09:13:08 warmup sudo:    intern : TTY=pts/0 ; PWD=/home/intern ; USER=root ; COMMAND=/usr/bin/journalctl -n 20
+Jul 11 09:13:13 warmup bash[1118]: cat /etc/issue
+Jul 11 09:13:22 warmup bash[1118]: echo SElCe2xvZ3NfdGVsbF9zdG9yaWVzfQ== | base64 -d > /tmp/note.txt
+Jul 11 09:13:27 warmup bash[1118]: rm /tmp/note.txt
+Jul 11 09:13:31 warmup sshd[1102]: Received disconnect from 10.10.10.5 port 51514:11: disconnected by user

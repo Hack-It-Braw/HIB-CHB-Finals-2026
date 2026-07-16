@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "stacked-encodings"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  Someone kept wrapping the same secret in layer after layer of simple
+  encodings.
+
+  Peel them back in the right order and recover the flag.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{layers_on_layers}"
+
+provide: "./dist"
+hints:
+  - "Try to identify each layer before decoding blindly."
