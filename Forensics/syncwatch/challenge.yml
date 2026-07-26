@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "syncwatch"
+author: "unlikeneptune"
+
+description: |
+  A suspicious executable was found on a compromised Windows machine — analyze the captured network traffic and recover the hidden data it exfiltrated.
+
+  SHA256: `7f627e9ac07b97aea4228840730f478b98fb58e16a248cc8a07a6e10ce3370f5`
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "HIBCHB26{maaf_yh_kalau_aneh_soalnya_pertama_kali_nyoba_desain_protocol_sendiri}"
+
+provide: "./dist"
