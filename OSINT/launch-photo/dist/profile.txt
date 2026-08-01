@@ -1,3 +1,0 @@
-username: aceh_runner
-bio: sunrise laps, coffee, and old city landmarks
-location: Banda Aceh

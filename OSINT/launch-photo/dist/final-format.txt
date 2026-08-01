@@ -1,4 +1,0 @@
-Wrap the lowercase location name with spaces replaced by underscores.
-
-Example:
-HIB{example_location_name}

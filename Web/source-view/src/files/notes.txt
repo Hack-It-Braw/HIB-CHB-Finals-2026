@@ -1,1 +1,0 @@
-remember to expose only files from /app/files

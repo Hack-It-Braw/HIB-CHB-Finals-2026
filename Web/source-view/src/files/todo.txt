@@ -1,3 +1,0 @@
-todo:
-- clean up the downloader
-- stop using os.path.join without validation
