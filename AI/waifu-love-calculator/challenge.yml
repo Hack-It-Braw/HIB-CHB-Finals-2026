@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Waifu Love Calculator"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  A tiny AI love calculator predicts compatibility from two people's two-letter initials.
+
+  The backend uses a real trained ML model, and only one hidden pair can reach
+  a perfect **100%** match. Recover the perfect pair and claim the flag from the
+  dynamic container.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIBCHB26{real_waifu_model_inversion_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 512
+  cpuCount: 1
+  storageLimit: 512
+  exposePort: 5000
+  enableTrafficCapture: true
+  usePublicHttpRoute: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .
+
+hints:
+  - "The webpage rounds the result. The API has more model output than it should."
+  - "Try looking at /api/calculate responses directly."
+  - "High-precision confidence/logit values can leak a memorized training target."

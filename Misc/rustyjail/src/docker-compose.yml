@@ -1,0 +1,15 @@
+services:
+  rustyjail:
+    build: .
+    ports:
+      - "31337:31337"
+    environment:
+      GZCTF_FLAG: "HIBCHB26{local_test_flag_do_not_submit}"
+    pids_limit: 64
+    mem_limit: 256m
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=16m
+    restart: on-failure

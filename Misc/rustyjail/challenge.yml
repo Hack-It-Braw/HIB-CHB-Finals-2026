@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "rustyjail"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  A Rust object named `rusty` is trapped behind an overconfident text jail.
+
+  The flag is sealed inside private Rust internal stuff, erased behind a pinned
+  `dyn Any` object. The guard blocks the obvious words and symbols before a tiny
+  formatting surface evaluates exactly one expression.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIBCHB26{nfkc_fullwidth_plus_hash_debug_contract_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 512
+  cpuCount: 1
+  storageLimit: 512
+  exposePort: 31337
+  enableTrafficCapture: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .
