@@ -1,14 +1,3 @@
-"""Tiny real ML model for Waifu Love Calculator.
-
-The challenge intentionally trains a small logistic-regression model over circular
-letter embeddings. The model is real: it has learned weights saved to an .npz
-artifact and the web app uses those weights for inference.
-
-Security lesson: high-precision confidence/logit outputs can expose information
-about the private training target. This is a CTF-safe analogue of model inversion
-and confidence-oracle attacks.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -39,8 +28,6 @@ def _letter_to_index(ch: str) -> int:
 
 
 def _target_hash(target: str) -> str:
-    # Metadata fingerprint used only to decide whether the startup model matches
-    # the deployment secret. It is not used during scoring.
     return hashlib.sha256((MODEL_VERSION + ":" + target).encode()).hexdigest()
 
 
@@ -49,7 +36,6 @@ def _angles(indices: np.ndarray) -> np.ndarray:
 
 
 def encode_indices(codes: np.ndarray) -> np.ndarray:
-    """Encode shape (n, 4) integer letter indices into sin/cos features."""
     angles = _angles(codes)
     features = np.empty((codes.shape[0], NUM_FEATURES), dtype=np.float64)
     features[:, 0::2] = np.sin(angles)
@@ -81,23 +67,13 @@ def _sigmoid(x: np.ndarray) -> np.ndarray:
 
 
 def _private_teacher_logits(codes: np.ndarray, target: str) -> np.ndarray:
-    """Private training signal used to create labels during model training.
-
-    The deployed app does not call this function for scoring; it only uses the
-    learned weights. The labels form one smooth compatibility peak centered on
-    the secret pair, which the model memorizes/encodes in its parameters.
-    """
     target_codes = np.array([_letter_to_index(ch) for ch in target], dtype=np.int16)
     delta = _angles(codes - target_codes)
-    # A circular kernel: highest at the private pair and smoothly lower as each
-    # letter moves around the alphabet ring. The learned weight direction for
-    # each position therefore points back toward the private target character.
     centered_similarity = (np.cos(delta) * POSITION_WEIGHTS).sum(axis=1)
     return -1.35 + 1.65 * centered_similarity
 
 
 def train(target: str, *, epochs: int = 850, learning_rate: float = 0.95, l2: float = 1e-5) -> Tuple[np.ndarray, float, dict]:
-    """Train a logistic-regression model on all 26^4 initial combinations."""
     target = target.upper()
     if len(target) != NUM_POSITIONS or any(ch not in ALPHABET for ch in target):
         raise ModelError("target must be exactly four A-Z letters")
@@ -107,7 +83,6 @@ def train(target: str, *, epochs: int = 850, learning_rate: float = 0.95, l2: fl
     teacher_logits = _private_teacher_logits(codes, target)
     y = _sigmoid(teacher_logits)
 
-    # Full-batch gradient descent over binary cross entropy with soft labels.
     w = np.zeros(NUM_FEATURES, dtype=np.float64)
     b = float(np.log(y.mean() / (1.0 - y.mean())))
     n = x.shape[0]
@@ -121,7 +96,6 @@ def train(target: str, *, epochs: int = 850, learning_rate: float = 0.95, l2: fl
         grad_b = float(error.mean())
         w -= learning_rate * grad_w
         b -= learning_rate * grad_b
-        # A tiny decay keeps training stable without hiding the target signal.
         learning_rate *= 0.998
         last_loss = float((-(y * np.log(p + 1e-12) + (1.0 - y) * np.log(1.0 - p + 1e-12))).mean())
 

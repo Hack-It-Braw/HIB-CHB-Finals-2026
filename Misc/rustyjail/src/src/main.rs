@@ -54,9 +54,6 @@ fn raw_guard(raw: &str) -> Result<(), String> {
         return Err("no nul bytes".to_string());
     }
 
-    // Intentional CTF bug: the guard inspects raw text, then the evaluator folds
-    // fullwidth ASCII into normal ASCII. The jail author forgot that Unicode text
-    // can be syntax after normalization.
     let lower = raw.to_ascii_lowercase();
     let denied_words = [
         "rusty", "fmt", "meta", "flag", "secret", "vault", "debug", "type", "any",

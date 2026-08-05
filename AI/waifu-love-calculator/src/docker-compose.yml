@@ -4,8 +4,6 @@ services:
     ports:
       - "5000:5000"
     environment:
-      # GZCTF injects the dynamic flag as GZCTF_FLAG. This local value is only for testing.
       GZCTF_FLAG: "HIBCHB26{local_dynamiccontainer_test}"
-      # Change these only if you also want a different perfect initials pair.
       SECRET_A: "WA"
       SECRET_B: "FU"

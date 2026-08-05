@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "rustyjail"
-author: "HIB-CHB"
+author: "Suisayy"
 
 # support markdown & html tags
 description: |
-  A Rust object named `rusty` is trapped behind an overconfident text jail.
+  Just another jail challenge, this time it's in Rust.
 
   The flag is sealed inside private Rust internal stuff, erased behind a pinned
   `dyn Any` object. The guard blocks the obvious words and symbols before a tiny

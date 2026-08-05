@@ -1,5 +1,3 @@
-# lakaela target environment: Ubuntu 24.04 LTS (Noble), glibc 2.39.
-# GZCTF injects the per-team dynamic flag in GZCTF_FLAG; run.sh writes it to /flag.txt.
 FROM ubuntu:24.04 AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive

@@ -34,15 +34,9 @@ def calculate(a: str, b: str) -> dict:
     b = b.upper()
     exact = a == SECRET_A and b == SECRET_B
 
-    # Real ML inference: the model is a trained logistic-regression classifier
-    # over circular sin/cos embeddings of the four initials. It was trained on a
-    # private compatibility peak centered on the secret pair. The exact equality
-    # check gates the flag, while the confidence/logit leak exposes the peak.
     logit = MODEL.logit(a, b)
     confidence = MODEL.probability(a, b)
 
-    # Do not display 100 unless the exact pair is submitted. The hidden leak is
-    # the high precision model confidence/logit fields below.
     compatibility = 100.0 if exact else min(99.0, confidence * 100.0)
     return {
         "person_a": a,
@@ -53,8 +47,6 @@ def calculate(a: str, b: str) -> dict:
         "flag": FLAG if exact else None,
         "model_name": MODEL.metadata.get("model_version", "unknown"),
         "model_features": MODEL.metadata.get("features", "unknown"),
-        # Vulnerability: high precision confidence/logit exposes enough
-        # information for a black-box model inversion attack.
         "model_confidence": f"{confidence:.12f}",
         "model_logit": f"{logit:.12f}",
     }
@@ -90,7 +82,7 @@ class WaifuHandler(BaseHTTPRequestHandler):
         body = json.dumps(payload, indent=2).encode("utf-8")
         self.send_bytes(status, body, "application/json; charset=utf-8")
 
-    def do_GET(self) -> None:  # noqa: N802 - stdlib naming
+    def do_GET(self) -> None:
         if self.path == "/" or self.path.startswith("/?"):
             body = (BASE_DIR / "templates" / "index.html").read_bytes()
             self.send_bytes(200, body, "text/html; charset=utf-8")
@@ -104,7 +96,7 @@ class WaifuHandler(BaseHTTPRequestHandler):
             return
         self.send_json(404, {"error": "not found"})
 
-    def do_POST(self) -> None:  # noqa: N802 - stdlib naming
+    def do_POST(self) -> None:
         if self.path != "/api/calculate":
             self.send_json(404, {"error": "not found"})
             return
@@ -123,7 +115,6 @@ class WaifuHandler(BaseHTTPRequestHandler):
         self.send_json(200, calculate(a, b))
 
     def log_message(self, fmt: str, *args) -> None:
-        # Keep challenge logs quiet by default.
         if os.environ.get("DEBUG"):
             super().log_message(fmt, *args)
 

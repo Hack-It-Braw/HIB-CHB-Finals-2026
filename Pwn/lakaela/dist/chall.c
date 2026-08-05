@@ -1,6 +1,3 @@
-// lakaela - an intentionally vulnerable heap challenge for CTF use only.
-// Target: 64-bit Linux, Ubuntu 24.04 LTS, glibc 2.39.
-
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
@@ -25,7 +22,6 @@ typedef struct note {
 
 static note_t notes[MAX_NOTES];
 
-// 16-byte alignment makes the final tcache allocation target pass aligned_OK().
 __attribute__((aligned(16))) static char sample_path[0x100] = "/tmp/lakaela-no-ticket";
 __attribute__((aligned(16))) static uintptr_t sealed_ticket[4];
 
@@ -157,7 +153,6 @@ static void view_entry(void) {
         return;
     }
 
-    // Bug #1: freed entries can still be viewed, leaking heap/libc/tcache data.
     puts("BEGIN-DATA");
     write(STDOUT_FILENO, notes[idx].ptr, notes[idx].size);
     puts("\nEND-DATA");
@@ -172,8 +167,6 @@ static void delete_entry(void) {
     }
 
     free(notes[idx].ptr);
-    // Bug #2: keep the stale pointer and size.  State prevents ordinary double free,
-    // but the pointer remains usable through view/rinse.
     notes[idx].state = FREED;
     puts("discarded");
 }
@@ -191,8 +184,6 @@ static void calibrate_entry(void) {
     printf("length: ");
     unsigned long len = read_ulong();
 
-    // Bug #3: a maintenance path permits small negative offsets.  This is enough
-    // to write fake chunk size fields at ptr-0x18 and restore ptr-0x8.
     if (off < -0x20 || len > 8 || off + (long)len > (long)notes[idx].size) {
         puts("bad calibration");
         return;
@@ -211,9 +202,6 @@ static void peel_label(void) {
         return;
     }
 
-    // Bug #4: frees a pointer 0x10 bytes before the entry buffer.  With the
-    // calibration bug, players can create fake 0x321/0x331 tcache chunks whose
-    // metadata overlaps tcache_perthread_struct entries.
     free((unsigned char *)notes[idx].ptr - 0x10);
     puts("tag cracked");
 }
@@ -232,8 +220,6 @@ static void rinse_entry(void) {
         return;
     }
 
-    // Bug #5: a stale clean-up path writes one NUL byte into freed user data.
-    // This is sufficient for the House of Water small-bin pointer redirection.
     ((unsigned char *)notes[idx].ptr)[off] = '\0';
     puts("quenched");
 }
@@ -263,9 +249,6 @@ static void submit_ticket(void) {
 }
 
 static void install_initial_hint(void) {
-    // Not heap-allocated: it does not perturb the House of Water first-allocation layout.
-    // Players need this PIE leak to locate sample_path for the final metadata-controlled
-    // tcache allocation.
     sealed_ticket[0] = (uintptr_t)sample_path;
     sealed_ticket[1] = (uintptr_t)notes;
     notes[0].ptr = sealed_ticket;

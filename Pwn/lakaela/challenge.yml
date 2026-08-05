@@ -1,17 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "lakaela"
-author: "HIB-CHB"
+author: "Suisayy"
 
 # support markdown & html tags
 description: |
-  lakaela is a Kaela Kovalskia-inspired forge logbook: a menu-driven Linux
-  heap challenge focused on the small-bin House of Water technique on modern
-  glibc.
-
-  Connect to your dynamic instance, leak the required addresses, corrupt
-  tcache metadata through the intended heap bugs, and make the service print
-  the contents of `/flag.txt`.
+  Have you ever heard of House of Water technique?
 
 type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
@@ -29,7 +23,3 @@ container:
 
 scripts:
   start: cd src && docker build -t {{.slug}} .
-
-hints:
-  - "Slot 0 contains a useful sealed smithing ticket."
-  - "The maintenance options are designed to build a House of Water tcache metadata overlap, not to attack the stack or GOT."
