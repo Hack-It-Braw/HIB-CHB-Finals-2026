@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Budget Tunnel"
+author: "Jersyy"
+
+# support markdown & html tags
+description: |
+  The finance team bought a premium tunnel and immediately called it
+  infrastructure. It has branding, a budget, and somehow no accountability.
+
+  Recover the flag in this format.
+
+  ```text
+  HIBCHB26{...}
+  ```
+
+  Standing near the invoice may void your warranty.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIBCHB26{c0pp3r_c4ndy_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 1024
+  cpuCount: 2
+  storageLimit: 1024
+  exposePort: 31341
+  enableTrafficCapture: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Triplicate Confidence"
+author: "Jersyy"
+
+# support markdown & html tags
+description: |
+  An office printer survived another strategy meeting. The committee approved a
+  document so official that questioning it would be rude.
+
+  Recover the flag in this format.
+
+  ```text
+  HIBCHB26{...}
+  ```
+
+  Please do not ask why this passed review. Nobody enjoyed the last meeting.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{n30n_t34p0t_6f2a9c}"
+
+provide: "./dist"

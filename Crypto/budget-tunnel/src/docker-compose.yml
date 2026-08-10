@@ -1,0 +1,10 @@
+services:
+  budget-tunnel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CTF_PORT:-31341}:${CTF_PORT:-31341}"
+    environment:
+      CTF_PORT: "31341"
+      GZCTF_FLAG: "HIBCHB26{c0pp3r_c4ndy_local}"
+      PYTHONUNBUFFERED: "1"
