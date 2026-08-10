@@ -8,12 +8,6 @@ description: |
   The finance team bought a premium tunnel and immediately called it
   infrastructure. It has branding, a budget, and somehow no accountability.
 
-  Recover the flag in this format.
-
-  ```text
-  HIBCHB26{...}
-  ```
-
   Standing near the invoice may void your warranty.
 
 type: "DynamicContainer" # don't touch this value
@@ -22,7 +16,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-  flagTemplate: "HIBCHB26{c0pp3r_c4ndy_[TEAM_HASH]}"
+  flagTemplate: "HIBCHB26{c0pp3r_c4ndy_p1xl3_w4ffl3_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
   memoryLimit: 1024
   cpuCount: 2

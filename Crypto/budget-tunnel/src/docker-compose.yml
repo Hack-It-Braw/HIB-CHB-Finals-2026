@@ -6,5 +6,5 @@ services:
       - "${CTF_PORT:-31341}:${CTF_PORT:-31341}"
     environment:
       CTF_PORT: "31341"
-      GZCTF_FLAG: "HIBCHB26{c0pp3r_c4ndy_local}"
+      GZCTF_FLAG: "HIBCHB26{c0pp3r_c4ndy_p1xl3_w4ffl3_local}"
       PYTHONUNBUFFERED: "1"
