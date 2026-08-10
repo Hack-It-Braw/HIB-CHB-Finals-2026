@@ -16,7 +16,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-  flagTemplate: "HIBCHB26{c0pp3r_c4ndy_p1xl3_w4ffl3_[TEAM_HASH]}"
+  flagTemplate: "HIBCHB26{g4Z_g4Z_subm1t_s3m0g4_ju4r4_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
   memoryLimit: 1024
   cpuCount: 2

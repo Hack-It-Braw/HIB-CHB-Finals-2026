@@ -14,6 +14,6 @@ type: "StaticAttachment" # don't touch this value
 value: 1000 # don't touch this value
 
 flags:
-  - "HIBCHB26{n30n_t34p0t_v3lv3t_sp00n_6f2a9c}"
+  - "HIBCHB26{m4k4S1H_y4H_ud4H_m4u_c0b41n_crypt0_s3m0g4_m3n4ng}"
 
 provide: "./dist"

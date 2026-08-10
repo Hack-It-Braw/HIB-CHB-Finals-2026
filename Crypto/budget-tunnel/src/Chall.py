@@ -10,7 +10,7 @@ import socketserver
 
 from Crypto.Util.number import getPrime, getRandomRange, inverse
 
-FLAG = (os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{c0pp3r_c4ndy_p1xl3_w4ffl3_local}").encode()
+FLAG = (os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{g4Z_g4Z_subm1t_s3m0g4_ju4r4_local}").encode()
 P_BITS = int(os.environ.get("P_BITS", "113"))
 DROP = int(os.environ.get("DROP", "10"))
 SAMPLES = int(os.environ.get("SAMPLES", "14"))
