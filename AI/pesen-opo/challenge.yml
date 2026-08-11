@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "pesen-opo"
+author: "SakaGintoki"
+
+description: |
+  As lifestyle diseases like diabetes and high cholesterol become a growing concern, making healthier food choices at local eateries matters more than ever. However, at your typical neighborhood Warteg, deep-fried snacks, organ meats, and sugary drinks remain the default norm.
+
+  So forget your Jakarta slang or Starbucks lingo — Mbok Yu Sum only respects proper traditional etiquette and healthy choices. What’s more, her legendary Warteg 'Barokah' recently modernized and now uses a website to process voice-to-order requests. Her custom voice system closely mimics her favorite native tongue :)
+
+  Can you mind your manners, speak her language, and place a healthier order to earn her approval?
+
+type: "DynamicContainer" 
+value: 1000 
+
+# provide: "./dist"
+
+container:
+    flagTemplate: "HIBCHB26{j4v4n3s3_stt_ungg4h_ungguh_4ppr0v3d_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 512
+    cpuCount: 1
+    storageLimit: 512
+    exposePort: 5000
+    enableTrafficCapture: false
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .

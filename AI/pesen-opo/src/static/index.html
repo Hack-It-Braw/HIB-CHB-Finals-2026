@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesen Opo? - Yu Sum Voice Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="bottom-overlay"></div>
+
+        <div class="ui-layer">
+            <div class="interaction-row">
+                <img src="/static/mbok_yusum.png" alt="Mbok Yu Sum" class="character-avatar" onerror="this.style.display='none'">
+                
+                <div class="dialog-box">
+                    <div class="dialog-title">
+                        Mbok Yu Sum is waiting for your healthier orders.. iso pesen saiki?
+                    </div>
+                    <div class="dialog-subtitle">
+                        Only .wav files and max 5MB. Ojo ngawur ya!
+                    </div>
+
+                    <div class="button-group">
+                        <label for="audioFile" class="pixel-btn">Choose File</label>
+                        <input type="file" id="audioFile" accept=".wav" onchange="handleFileSelect(event)">
+                        <button class="pixel-btn" onclick="uploadAudio()">Submit Audio</button>
+                    </div>
+                    <div class="file-selected-text" id="fileNameDisplay"></div>
+                </div>
+            </div>
+
+            <div class="output-box">
+                <div class="output-line" id="defaultInstruction">
+                    Your transcript and flag will appear here. Transcription can take up to 10 seconds.
+                </div>
+                <div id="resultsContent" style="display: none;">
+                    <div class="output-line">Transcript: <span id="transcriptText">-</span></div>
+                    <div class="output-line">Status Dhaharan: <span id="foodStatusText">Dereng</span></div>
+                    <div class="output-line">Status Unjukan: <span id="drinkStatusText">Dereng</span></div>
+                    <div class="output-line" style="margin-top: 6px;">Mbok Yu Sum: <span id="mbokMessageText" style="color: #1b5e20;">-</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customModal" class="pixel-modal-overlay">
+        <div class="pixel-modal-box">
+            <div class="modal-title" id="modalTitle">PERHATIAN!</div>
+            <div class="modal-body" id="modalMessage">Pilih file .wav dhisik mas/mbak!</div>
+            <button class="pixel-btn modal-btn" onclick="closeModal()">TUTUP</button>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="pixel-modal-overlay game-over-theme">
+        <div class="pixel-modal-box game-over-box">
+            <div class="game-over-title">GAME OVER</div>
+            <div class="game-over-subtitle">PESENAN DIBATALAKEN!</div>
+            <div class="modal-body" id="gameOverReason">Pesenan sampeyan ditolak Mbok Yu Sum.</div>
+            <button class="pixel-btn game-over-btn" onclick="closeGameOver()">COBI MANEH (RETRY)</button>
+        </div>
+    </div>
+
+    <script>
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const display = document.getElementById('fileNameDisplay');
+            if (file) {
+                display.innerText = "Selected: " + file.name;
+                display.style.display = "block";
+            } else {
+                display.style.display = "none";
+            }
+        }
+
+        function showCustomModal(message, title = "PERHATIAN!") {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('active');
+        }
+
+        function triggerGameOver(reason) {
+            document.getElementById('gameOverReason').innerText = reason;
+            document.getElementById('gameOverModal').classList.add('active');
+        }
+
+        function closeGameOver() {
+            document.getElementById('gameOverModal').classList.remove('active');
+            document.getElementById('foodStatusText').innerText = "Dereng";
+            document.getElementById('drinkStatusText').innerText = "Dereng";
+            document.getElementById('mbokMessageText').innerText = "Mbok Yu Sum nunggu pesenan anyar...";
+        }
+
+        async function uploadAudio() {
+            const fileInput = document.getElementById('audioFile');
+            if (!fileInput.files[0]) {
+                showCustomModal('Pilih file .wav dhisik mas/mbak!', 'INGAT!');
+                return;
+            }
+
+            document.getElementById('defaultInstruction').style.display = 'none';
+            document.getElementById('resultsContent').style.display = 'block';
+
+            document.getElementById('transcriptText').innerText = "Transcribing audio...";
+            document.getElementById('mbokMessageText').innerText = "Mbok Yu Sum lagi ngrungokake...";
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const res = await fetch('/api/order', { method: 'POST', body: formData });
+                const data = await res.json();
+
+                document.getElementById('transcriptText').innerText = data.transcript || '-';
+                document.getElementById('mbokMessageText').innerText = data.message || '';
+
+                if (data.session_state) {
+                    document.getElementById('foodStatusText').innerText = data.session_state.food_ordered ? (data.session_state.food_healthy ? 'Sehat (OK)' : 'Batal') : 'Dereng';
+                    document.getElementById('drinkStatusText').innerText = data.session_state.drink_ordered ? (data.session_state.drink_healthy ? 'Sehat (OK)' : 'Batal') : 'Dereng';
+                }
+
+                const msg = data.message || '';
+                if (msg.includes('batalaken') || msg.includes('batalno') || msg.includes('saking awal') || msg.includes('boten wonten tata krama')) {
+                    setTimeout(() => {
+                        triggerGameOver(msg);
+                    }, 800); 
+                }
+
+            } catch (err) {
+                showCustomModal("Error saat mengirim audio ke server!", "SYSTEM ERROR");
+            }
+        }
+    </script>
+</body>
+</html>
