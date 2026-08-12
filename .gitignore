@@ -17,3 +17,6 @@ __pycache__/
 *.tmp
 core.*
 !**/dist/*.log
+
+# Node.js
+node_modules/
